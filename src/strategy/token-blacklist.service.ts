@@ -1,0 +1,13 @@
+import { Injectable } from '@nestjs/common';
+@Injectable()
+export class TokenBlacklistService {
+  private readonly blacklistedTokens = new Set<string>();
+
+  add(token: string): void {
+    this.blacklistedTokens.add(token);
+  }
+
+  isBlacklisted(token: string): boolean {
+    return this.blacklistedTokens.has(token);
+  }
+}
